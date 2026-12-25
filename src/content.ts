@@ -3,7 +3,7 @@ export const ROLE = 'Computer Engineering Student at PoliTo'
 export const LOCATION = 'Verona, Italy'
 
 // Indirizzo di contatto: finché è vuoto, i link email non vengono mostrati.
-export const EMAIL = ''
+export const EMAIL = 'antongiuliodonno1@gmail.com'
 export const GITHUB_URL = 'https://github.com/SaturnAnton'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/antongiulio-donno-1a92293a8/'
 export const INSTAGRAM_URL = 'https://www.instagram.com/_antongiulio.d'
