@@ -40,7 +40,8 @@ These packages are required for the application to run in production:
 | `react`              | ^19.0.0     | Core library for building user interfaces |
 | `react-dom`          | ^19.0.0     | React rendering in the DOM              |
 | `react-router`       | ^7.1.5      | Routing functionality for React         |
-| `react-router-dom`   | ^7.2.0      | DOM bindings for React Router           |
+| `@fontsource-variable/bricolage-grotesque` | ^6.0.0 | Self-hosted heading font (OFL) |
+| `@fontsource-variable/source-sans-3` | ^6.0.0 | Self-hosted body font (OFL) |
 
 ---
 

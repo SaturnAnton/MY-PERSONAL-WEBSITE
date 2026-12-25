@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://antongiulio-donno.vercel.app/sitemap.xml

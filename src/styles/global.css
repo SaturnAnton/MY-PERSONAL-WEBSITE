@@ -1,0 +1,217 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1.125rem/1.6 var(--font-body);
+  overflow-wrap: break-word;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1, h2, p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--accent-text); text-underline-offset: 0.2em; touch-action: manipulation; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+main:focus { outline: none; } /* solo destinazione di "Skip to content" */
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+main.wrap { flex: 1; display: flex; flex-direction: column; }
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-bar { display: flex; align-items: center; gap: 0.5rem; min-height: 4rem; }
+.brand {
+  margin-right: auto;
+  color: var(--text);
+  font: 700 1.15rem var(--font-display);
+  text-decoration: none;
+}
+.nav ul { display: flex; gap: 0.25rem; margin-right: 0.75rem; }
+.nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a:hover { color: var(--text); }
+.nav a[aria-current='page'] {
+  color: var(--text);
+  text-decoration: underline 2px var(--accent-text);
+  text-underline-offset: 0.5em;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+}
+.icon-button:hover { border-color: var(--line); }
+.menu-button { display: none; }
+
+/* Pulsanti */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { border-color: var(--text); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* Hero: il ritratto poggia sul bordo inferiore, dentro un arco rosso scuro */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+.hero-text { align-self: center; padding-block: 3rem; }
+.hero h1 {
+  font-size: clamp(2.75rem, 8.5vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  margin-bottom: 1.5rem;
+}
+.hero-role { font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
+.hero-location { color: var(--muted); }
+.hero-intro { max-width: 34rem; margin-block: 1.5rem 2rem; color: var(--muted); }
+.hero-portrait { position: relative; align-self: end; isolation: isolate; }
+.hero-portrait::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 8% 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--portrait);
+}
+.hero-portrait img { width: 100%; }
+
+/* Pagine interne */
+.page { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.prose { max-width: 40rem; }
+.prose h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 800; margin-bottom: 1.5rem; }
+.prose h2 { font-size: 1.35rem; margin-block: 2rem 0.5rem; }
+.prose p + p { margin-top: 1rem; }
+.prose > .button { margin-top: 1.75rem; }
+
+/* Card dei progetti */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.card:hover, .card:focus-within { border-color: var(--accent-text); }
+.card h2 { font-size: 1.25rem; }
+.card h2 a { color: var(--text); text-decoration: none; }
+.card h2 a::after { content: ''; position: absolute; inset: 0; } /* tutta la card è cliccabile */
+.card:hover h2 a { color: var(--accent-text); }
+.card p { font-size: 1rem; }
+.card .card-language { margin-top: auto; color: var(--muted); font-weight: 600; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1rem;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+}
+.footer-bar ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; min-width: 0; }
+.footer-bar li { min-width: 0; overflow-wrap: anywhere; }
+.footer-bar a { color: inherit; }
+.footer-bar a:hover { color: var(--text); }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; align-content: space-between; }
+  .hero-text { padding-block: 2.5rem 1.5rem; }
+  .hero-portrait { width: 100%; max-width: 26rem; margin-inline: auto; }
+}
+
+@media (max-width: 640px) {
+  .menu-button { display: grid; order: 1; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: block; }
+  .nav ul { flex-direction: column; margin: 0; padding: 0.5rem var(--gutter) 1rem; }
+  .nav a { padding-inline: 0; }
+}

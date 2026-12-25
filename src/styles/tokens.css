@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0f;
+  --surface: #14161b;
+  --line: #2a2d35;
+  --text: #eceef2;
+  --muted: #a2a7b3;
+  --accent: #c8102e;        /* sfondo dei pulsanti */
+  --accent-hover: #a90d26;
+  --accent-text: #ff6b6b;   /* link e stati attivi */
+  --portrait: #3a0c16;      /* arco dietro l'avatar */
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --radius: 8px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --line: #d9dce3;
+  --text: #14161a;
+  --muted: #525866;
+  --accent-text: #b30d27;
+  --portrait: #f3d5da;
+}
